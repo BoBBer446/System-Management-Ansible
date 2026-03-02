@@ -1,0 +1,13 @@
+# Managed by Ansible - Graylog Forwarding
+module(load="omfwd")
+
+# Forward all logs to Graylog
+*.* action(
+  type="omfwd"
+  target="{{ graylog_host }}"
+  port="{{ graylog_port }}"
+  protocol="{{ graylog_protocol }}"
+  queue.type="linkedList"
+  queue.size="{{ graylog_queue_size }}"
+  action.resumeRetryCount="{{ graylog_action_resume_retry_count }}"
+)

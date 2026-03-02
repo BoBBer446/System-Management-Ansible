@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: Codex
+  description: Richtet rsyslog und logrotate auf Debian/Ubuntu ein.
+  license: MIT
+  min_ansible_version: "2.13"
+  platforms:
+    - name: Debian
+      versions:
+        - all
+    - name: Ubuntu
+      versions:
+        - all
+dependencies: []

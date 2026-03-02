@@ -1,0 +1,7 @@
+---
+external_logging_enabled: false
+graylog_host: graylog.example.org
+graylog_port: 12201
+graylog_protocol: udp
+graylog_queue_size: 10000
+graylog_action_resume_retry_count: -1

@@ -1,0 +1,5 @@
+---
+- name: Neustart rsyslog
+  ansible.builtin.service:
+    name: rsyslog
+    state: restarted

@@ -1,0 +1,6 @@
+---
+- name: Nur Systemupdates für Debian/Ubuntu
+  hosts: all
+  become: true
+  roles:
+    - role: sysmgmt.debian.system_update

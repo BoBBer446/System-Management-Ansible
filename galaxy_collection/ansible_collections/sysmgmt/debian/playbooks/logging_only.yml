@@ -1,0 +1,7 @@
+---
+- name: Nur Logging Setup für Debian/Ubuntu
+  hosts: all
+  become: true
+  roles:
+    - role: sysmgmt.debian.logging
+    - role: sysmgmt.debian.external_logging

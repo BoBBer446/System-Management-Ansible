@@ -1,0 +1,7 @@
+---
+update_cache_valid_time: 3600
+upgrade_type: dist
+autoremove_packages: true
+autoclean_packages: true
+reboot_if_required: false
+reboot_timeout: 900

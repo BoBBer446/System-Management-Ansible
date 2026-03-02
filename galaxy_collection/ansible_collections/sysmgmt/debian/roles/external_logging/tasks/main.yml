@@ -1,0 +1,24 @@
+---
+- name: Stelle sicher dass rsyslog installiert ist
+  ansible.builtin.apt:
+    name: rsyslog
+    state: present
+    update_cache: true
+  when: external_logging_enabled
+
+- name: Konfiguriere Graylog Output in rsyslog
+  ansible.builtin.template:
+    src: 30-graylog.conf.j2
+    dest: /etc/rsyslog.d/30-graylog.conf
+    owner: root
+    group: root
+    mode: '0644'
+  when: external_logging_enabled
+  notify: Neustart rsyslog
+
+- name: Entferne Graylog Konfiguration wenn deaktiviert
+  ansible.builtin.file:
+    path: /etc/rsyslog.d/30-graylog.conf
+    state: absent
+  when: not external_logging_enabled
+  notify: Neustart rsyslog

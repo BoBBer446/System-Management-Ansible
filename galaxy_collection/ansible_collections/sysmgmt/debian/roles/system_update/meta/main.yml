@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: Codex
+  description: Führt sichere APT Updates und Upgrades auf Debian/Ubuntu aus.
+  license: MIT
+  min_ansible_version: "2.13"
+  platforms:
+    - name: Debian
+      versions:
+        - all
+    - name: Ubuntu
+      versions:
+        - all
+dependencies: []

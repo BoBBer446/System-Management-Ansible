@@ -1,0 +1,33 @@
+---
+- name: Installiere Logging-Pakete
+  ansible.builtin.apt:
+    name: "{{ logging_packages }}"
+    state: present
+    update_cache: true
+
+- name: Aktiviere und starte rsyslog
+  ansible.builtin.service:
+    name: rsyslog
+    state: started
+    enabled: true
+  when: enable_rsyslog
+
+- name: Aktiviere logrotate timer falls vorhanden
+  ansible.builtin.systemd:
+    name: logrotate.timer
+    enabled: true
+    state: started
+  when: enable_logrotate_timer
+  failed_when: false
+
+- name: Erzeuge optionale benutzerdefinierte logrotate Regeln
+  ansible.builtin.copy:
+    dest: "/etc/logrotate.d/{{ item.name }}"
+    owner: root
+    group: root
+    mode: '0644'
+    content: "{{ item.rule }}\n"
+  loop: "{{ custom_logrotate_rules }}"
+  loop_control:
+    label: "{{ item.name }}"
+  notify: Prüfe logrotate Konfiguration
