@@ -1,0 +1,8 @@
+---
+- name: Vollständiges Debian/Ubuntu Systemmanagement
+  hosts: all
+  become: true
+  roles:
+    - role: sysmgmt.debian.system_update
+    - role: sysmgmt.debian.logging
+    - role: sysmgmt.debian.external_logging

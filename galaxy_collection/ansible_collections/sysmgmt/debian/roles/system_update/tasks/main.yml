@@ -1,0 +1,33 @@
+---
+- name: Aktualisiere APT Paketcache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: "{{ update_cache_valid_time }}"
+
+- name: Führe sicheres Systemupgrade aus
+  ansible.builtin.apt:
+    upgrade: "{{ upgrade_type }}"
+    dpkg_options: force-confdef,force-confold
+
+- name: Entferne nicht mehr benötigte Pakete
+  ansible.builtin.apt:
+    autoremove: true
+  when: autoremove_packages
+
+- name: Bereinige Paketcache
+  ansible.builtin.apt:
+    autoclean: true
+  when: autoclean_packages
+
+- name: Prüfe ob Reboot erforderlich ist
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
+  register: reboot_required_file
+
+- name: Starte System neu wenn erforderlich
+  ansible.builtin.reboot:
+    msg: "Automatischer Reboot nach Sicherheitsupdates"
+    reboot_timeout: "{{ reboot_timeout }}"
+  when:
+    - reboot_if_required
+    - reboot_required_file.stat.exists

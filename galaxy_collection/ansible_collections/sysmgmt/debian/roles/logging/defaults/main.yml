@@ -1,0 +1,7 @@
+---
+logging_packages:
+  - rsyslog
+  - logrotate
+enable_rsyslog: true
+enable_logrotate_timer: true
+custom_logrotate_rules: []

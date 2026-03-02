@@ -1,0 +1,21 @@
+namespace: sysmgmt
+name: debian
+version: 1.0.0
+readme: README.md
+authors:
+  - Codex
+license:
+  - MIT
+description: Collection for secure system updates and logging management on Debian/Ubuntu.
+repository: https://example.invalid/sysmgmt-debian
+issues: https://example.invalid/sysmgmt-debian/issues
+tags:
+  - debian
+  - ubuntu
+  - logging
+  - security
+  - apt
+  - graylog
+build_ignore:
+  - '*.tar.gz'
+  - '.git'

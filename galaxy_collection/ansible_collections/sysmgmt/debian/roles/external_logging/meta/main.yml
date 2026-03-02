@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: Codex
+  description: Konfiguriert externe Logweiterleitung (Graylog) via rsyslog.
+  license: MIT
+  min_ansible_version: "2.13"
+  platforms:
+    - name: Debian
+      versions:
+        - all
+    - name: Ubuntu
+      versions:
+        - all
+dependencies: []

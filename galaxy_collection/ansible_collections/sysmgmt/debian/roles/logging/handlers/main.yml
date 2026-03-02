@@ -1,0 +1,4 @@
+---
+- name: Prüfe logrotate Konfiguration
+  ansible.builtin.command: logrotate --debug /etc/logrotate.conf
+  changed_when: false
